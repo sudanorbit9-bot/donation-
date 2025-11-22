@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بذرة خير - بوابة التبرعات</title>
+<style>
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:#f7f9fb;margin:0;padding:0}
+.container{max-width:480px;margin:20px auto;background:#fff;padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+h2{text-align:center;color:#0069c0}
+p{color:#555;text-align:center;margin:6px 0}
+.button{padding:10px 16px;border:none;border-radius:8px;cursor:pointer;font-weight:bold}
+.btn-primary{background:#0069c0;color:#fff}
+.btn-copy{background:#28a745;color:#fff;margin-left:6px}
+.flex{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+input[type=number], input[type=text]{width:100%;padding:10px;border-radius:6px;border:1px solid #ccc}
+.small{font-size:13px;color:#777;margin-top:6px;text-align:center}
+.lang-toggle{position:absolute;top:10px;right:10px;padding:6px 12px;background:#0069c0;color:#fff;border:none;border-radius:6px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="container">
+  <button class="lang-toggle" id="toggleLang">English</button>
+  <h2 id="title">تبرع الآن</h2>
+  <p id="lead">اختر مبلغاً أو أدخل المبلغ الذي ترغب بالتبرع به.</p>
+
+  <div class="flex">
+    <button class="button btn-primary" onclick="setAmount(10)">$10</button>
+    <button class="button btn-primary" onclick="setAmount(25)">$25</button>
+    <button class="button btn-primary" onclick="setAmount(50)">$50</button>
+    <button class="button btn-primary" onclick="setAmount(100)">$100</button>
+  </div>
+
+  <div>
+    <label for="amountInput" id="amountLabel">مبلغ بالدولار</label>
+    <input type="number" id="amountInput" value="25" min="1">
+  </div>
+
+  <div style="text-align:center;margin:12px 0">
+    <a id="paypalBtn" href="https://www.paypal.me/MohammedOSMAN654/25" target="_blank" class="button btn-primary">تبرع عبر PayPal</a>
+  </div>
+
+  <div style="padding:12px;border:1px dashed #ccc;border-radius:10px;margin-bottom:12px;">
+    <strong id="cryptoTitle">تبرع بالـ USDT / المحفظة</strong>
+    <div style="display:flex;align-items:center;margin-top:6px;">
+      <input type="text" id="cryptoAddress" readonly value="0xFac65304646ddc273E9c462a49">
+      <button class="button btn-copy" onclick="copyAddress()">انسخ</button>
+    </div>
+    <div id="copyMsg" class="small" style="color:green;display:none">تم النسخ ✅</div>
+  </div>
+
+  <p class="small" id="note">تحقق دوماً من رابط PayPal وعنوان المحفظة قبل التحويل.<br>للاستفسار: <a href="tel:+249904478544">+249904478544</a></p>
+</div>
+
+<script>
+const amountInput=document.getElementById('amountInput');
+function setAmount(val){amountInput.value=val;updatePayPalLink();}
+amountInput.addEventListener('input',updatePayPalLink);
+function updatePayPalLink(){let amt=parseFloat(amountInput.value)||1;document.getElementById('paypalBtn').href='https://www.paypal.me/MohammedOSMAN654/'+encodeURIComponent(amt.toString());}
+updatePayPalLink();
+
+function copyAddress(){const addr=document.getElementById('cryptoAddress').value;navigator.clipboard?.writeText(addr).then(()=>{const msg=document.getElementById('copyMsg');msg.style.display='block';setTimeout(()=>msg.style.display='none',2500);}).catch(()=>{alert('انسخ العنوان يدوياً: '+addr);});}
+
+// ثنائية اللغة
+let current='ar';
+document.getElementById('toggleLang').addEventListener('click',()=>{
+  current=(current==='ar')?'en':'ar';
+  if(current==='en'){
+    document.documentElement.lang='en';
+    document.documentElement.dir='ltr';
+    document.getElementById('title').textContent='Donate Now';
+    document.getElementById('lead').textContent='Choose an amount or enter your own donation.';
+    document.getElementById('amountLabel').textContent='Amount (USD)';
+    document.getElementById('paypalBtn').textContent='Donate via PayPal';
+    document.getElementById('cryptoTitle').textContent='Donate via USDT / Wallet';
+    document.getElementById('note').innerHTML='Always check the PayPal link and wallet address before sending.<br>Contact: <a href="tel:+249904478544">+249904478544</a>';
+    document.getElementById('toggleLang').textContent='العربية';
+  }else{
+    document.documentElement.lang='ar';
+    document.documentElement.dir='rtl';
+    document.getElementById('title').textContent='تبرع الآن';
+    document.getElementById('lead').textContent='اختر مبلغاً أو أدخل المبلغ الذي ترغب بالتبرع به.';
+    document.getElementById('amountLabel').textContent='مبلغ بالدولار';
+    document.getElementById('paypalBtn').textContent='تبرع عبر PayPal';
+    document.getElementById('cryptoTitle').textContent='تبرع بالـ USDT / المحفظة';
+    document.getElementById('note').innerHTML='تحقق دوماً من رابط PayPal وعنوان المحفظة قبل التحويل.<br>للاستفسار: <a href="tel:+249904478544">+249904478544</a>';
+    document.getElementById('toggleLang').textContent='English';
+  }
+});
+</script>
+</body>
+</html>
